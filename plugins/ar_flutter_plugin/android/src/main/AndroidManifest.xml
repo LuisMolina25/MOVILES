@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+  <!-- Sceneform requiere OpenGL ES 3.0 o superior. -->
+  <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+
+  <application>
+    <!-- Aplicación "AR Opcional": puede instalarse en dispositivos sin ARCore
+         y la app muestra un mensaje claro en ese caso (pantalla de inicio). -->
+    <meta-data android:name="com.google.ar.core" android:value="optional" />
+  </application>
+
+</manifest>

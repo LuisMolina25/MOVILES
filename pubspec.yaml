@@ -1,0 +1,56 @@
+name: sistema_solar_ar
+description: "Aplicación móvil de realidad aumentada para explorar el sistema solar con ARCore (Android)."
+publish_to: "none"
+version: 1.0.0+1
+
+# Entorno mínimo requerido por la versión de Flutter instalada (3.47.x / Dart 3.13)
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Plugin de Realidad Aumentada (ARCore en Android / ARKit en iOS).
+  # Se incluye como copia local (plugins/ar_flutter_plugin) del paquete
+  # original 0.7.3 con su script de compilación Android modernizado para
+  # AGP 9 / Gradle 9 (el original ya no compila con toolchains actuales).
+  # La API y el código del plugin no fueron modificados.
+  ar_flutter_plugin:
+    path: plugins/ar_flutter_plugin
+
+  # Gestión de permisos (cámara) en la pantalla de inicio y en la vista AR.
+  # ^12.0.0 porque la implementación Android de las versiones anteriores
+  # (permission_handler_android < 12.0.6) usa el embedding v1 de Flutter,
+  # eliminado en Flutter 3.35+: rompe la compilación del APK.
+  permission_handler: ^12.0.0
+
+  # Acceso a las carpetas del sistema de archivos (para copiar los modelos
+  # .glb desde assets y para escribir las esferas de reemplazo generadas).
+  path_provider: ^2.1.4
+
+  # Álgebra lineal (Vector3, Matrix4, Quaternion) usada para posiciones,
+  # órbitas y rotaciones en la escena AR.
+  vector_math: ^2.1.4
+
+  # Visor de modelos 3D (.glb/.gltf) para el Modo 3D Interactivo sin AR.
+  # Renderiza los modelos celestes usando WebView/SceneKit sin requerir
+  # cámara, giroscopio ni conexión a Internet (src apunta a un archivo local).
+  # Versión >=1.0.0 es compatible con Flutter 3.47.x / Dart 3.13.
+  model_viewer_plus: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Reglas de estilo recomendadas por el equipo de Flutter.
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Modelos 3D (.glb) de los cuerpos celestes.
+  # Coloca aquí sol.glb, mercurio.glb, etc. (ver README para las fuentes).
+  # Si un modelo no existe, la app genera una esfera de reemplazo con color.
+  assets:
+    - assets/models/
